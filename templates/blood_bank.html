@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="search-section">
+<h2>Add Your Blood Bank</h2>
+<div class="form-containers">
+
+<form method="POST">
+   
+   <div class="accordion-header" onclick="toggleAccordion(this)">
+    ▶ Blood Bank Address*
+</div>
+
+<div class="accordion-content">
+    
+
+        <div class="form-grid">
+
+    <div class="form-group">
+        <label>Search City</label>
+     <div class="form-control" name="Select city" required>
+           
+    <input type="text" name="city" placeholder="City" required></div></div> 
+
+    <div class="form-group">
+    <label>Search District</label>
+     <div class="form-control" name="Select District" required>
+           
+    <input type="text" name="city" placeholder="District" required></div></div> 
+
+     <div class="form-group">
+   
+        <label>Select State</label>
+         <select class="form-control" name="state" required>
+            <option>Assam</option>
+           <option>Bihar</option>
+            <option>Punjab</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunchal Pradesh</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Singpur</option>
+        
+        </select>
+    </div></div></div>
+ 
+<div class="accordion-header" onclick="toggleAccordion(this)">
+    ▶ Blood Bank Detalise*
+</div>
+<div class="accordion-content">
+    
+        <div class="form-grid">
+       <div class="form-group">
+    <label>Blood Bank Name</label>
+     <div class="form-control" name="Blood Bank Name" required>
+           
+    <input type="text" name="city" placeholder="Blood Bank Name" required></div></div>
+
+<div class="form-group">
+    <label>Parent Hospital Name</label>
+     <div class="form-control" name="Parent Hospital Name" required>
+           
+    <input type="text" name="city" placeholder="Parent Hospital Name" required></div></div>
+
+<div class="form-group">
+    <label>Short Name</label>
+     <div class="form-control" name="Short Name" required>
+           
+    <input type="text" name="city" placeholder="Short Name" required></div></div>
+
+<div class="form-group">
+    <label>Category</label>
+     <div class="form-control" name="Category" required>
+           
+    <input type="text" name="city" placeholder="Enter Category" required></div></div>
+
+<div class="form-group">
+    <label>Contact Person</label>          
+    <input type="text"name="city" placeholder="Enter name" required></div>
+
+<div class="form-group">
+    <label>DGHS Supported</label>
+             <select name="select option" required>
+                 <option value="">Select option</option>
+                <option>Yes</option>
+                 <option>No</option>
+             </select>
+   </div>
+
+<div class="form-group">
+    <label>Email Id</label>
+             
+    <input type="text"name="city" placeholder="Enter your  Email id" required></div>
+
+  <div class="form-group">
+            <label>Contact Number</label>
+            <input type="text"name="city" placeholder="Enter Contact number" required>
+        </div>
+
+<div class="form-group">
+            <label>License Number</label>
+            <input type="text"name="city" placeholder="Enter License Number" required>
+        </div>
+         <div class="form-group">
+            <label>Blood Bank First Registration  Date</label>
+            <input type="date">
+        </div>
+
+        <div class="form-group">
+            <label>License Start Date</label>
+            <input type="date">
+        </div>
+
+        <div class="form-group">
+            <label>License End Date</label>
+            <input type="date">
+        </div>
+
+       
+   <div class="form-group">
+            <label>Helpline Number</label>
+            <input type="text"name="city" placeholder="Enter Helpline Number" required>
+        </div>
+        <div class="form-group">
+            <label>Component Facility</label>
+         <select name="select option" required>
+             <option value="">Select option</option>
+                <option>Yes</option>
+                 <option>No</option>
+             </select>
+        </div>
+
+         <div class="form-group">
+            <label>Apheresis Facility</label>
+         <select class="form-control"name="select option" required>
+             <option value="">Select option</option>
+                <option>Yes</option>
+                 <option>No</option>
+             </select>
+        </div>
+
+         <div class="form-group">
+            <label>No. of Beds</label>
+            <input type="number"name="city" placeholder="Enter Number of beds" required>
+        </div>
+
+    </div></div>
+
+
+
+   
+
+
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+    ▶ Postal Address*
+</div>
+
+<div class="accordion-content">
+    <!-- form -->
+     <div class="form-grid">
+       <div class="form-group">
+    <label>Address 1*</label>
+     <div class="form-control" name="Blood Bank Name" required>
+           
+    <input type="text" name="city" placeholder="Enter Address line 1*" required></div></div>
+
+<div class="form-group">
+    <label>Address 2*</label>
+     <div class="form-control" name="Parent Hospital Name" required>
+           
+    <input type="text" name="city" placeholder="Enter Address line2" required></div></div>
+
+<div class="form-group">
+    <label>Pincode*</label>
+     <div class="form-control" name="Short Name" required>
+           
+    <input type="text" name="city" placeholder="Enter Pincode" required></div></div>
+
+<div class="form-group">
+    <label>Latitude</label>
+     <div class="form-control" name="Category" required>
+           
+    <input type="text" name="city" placeholder="Enter Latitude" required></div></div>
+
+<div class="form-group">
+    <label>Logitude</label>          
+    <input type="text"name="city" placeholder="Enter Logitude" required></div>
+
+<div class="form-group">
+    <label>Website</label>
+    <input type="text"name="city" placeholder="Enter website URL" required></div>
+ 
+   </div>
+
+<div class="form-group">
+    <label>Email Id</label>
+             
+    <input type="text"name="city" placeholder="Enter your  Email id" required></div>
+
+</div>
+
+<div class="accordion-header" onclick="toggleAccordion(this)">
+    ▶ Donor Type*
+</div>
+
+<div class="accordion-content">
+     <div class="form-grids">
+    <label><input type="checkbox" name="donor_type" value="Voluntary"> Voluntary</label>
+<label><input type="checkbox" name="donor_type" value="Replacement"> Replacement</label>
+<label><input type="checkbox" name="donor_type" value="Directed"> Directed</label>
+<label><input type="checkbox" name="donor_type" value="Autologous"> Family</label>
+<label><input type="checkbox" name="donor_type" value="Autologous"> Replacement External</label></div>
+
+
+                                                                    
+</div>
+
+     <div class="accordion-header" onclick="toggleAccordion(this)">
+    ▶ Donation Type*
+</div>
+
+<div class="accordion-content">
+ <div class="form-grids">
+<label><input type="checkbox" name="donation_type" value="Whole Blood"> Whole Blood</label>
+<label><input type="checkbox" name="donation_type" value="Apheresis"> Apheresis</label>
+<label><input type="checkbox" name="donor_type" value="Autologous"> Leucaperesis</label>
+<label><input type="checkbox" name="donor_type" value="Autologous"> Plasmapheresis</label>
+<label><input type="checkbox" name="donation_type" value="Plateletpheresis"> Plateletpheresis</label></div></div>
+
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+    ▶ Component Type*
+</div>
+       <div class="accordion-content">
+ <div class="form-grids">
+<label><input type="checkbox" name="donation_type" value="Whole Blood"> Whole Blood</label>
+<label><input type="checkbox" name="donation_type" value="Apheresis"> Apheresis</label>
+<label><input type="checkbox" name="donor_type" value="Autologous"> Leucaperesis</label>
+<label><input type="checkbox" name="donor_type" value="Autologous"> Plasmapheresis</label>
+<label><input type="checkbox" name="donation_type" value="Plateletpheresis"> Plateletpheresis</label></div></div>
+
+
+ <div class="accordion-header" onclick="toggleAccordion(this)">
+     ▶ Bag Type*
+</div>
+       <div class="accordion-content">
+ <div class="form-grids">
+<label><input type="checkbox" name="donation_type" value="Single (350/450ml)"> Single (350/450ml)</label>
+<label><input type="checkbox" name="donation_type" value="Double (350/450ml)"> Double (350/450ml)</label>
+<label><input type="checkbox" name="donor_type" value="Triple (350/450ml)"> Triple (350/450ml)</label>
+<label><input type="checkbox" name="donor_type" value="Quadruple (450 ml) with inline filter"> Quadruple (450 ml) with inline filter</label>
+<label><input type="checkbox" name="donation_type" value="Quadruple (450 ml) without inline filter"> Quadruple (450 ml) without inline filter</label>
+<label><input type="checkbox" name="donor_type" value="Penta Bag (450 ml)"> Penta Bag (450 ml)</label>
+<label><input type="checkbox" name="donor_type" value="Transfer Bags"> Transfer Bags</label>
+<label><input type="checkbox" name="donor_type" value="Apheresis Kits"> Apheresis Kits</label>
+</div></div>
+
+    
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+    ▶ TTI Type*
+</div>
+       <div class="accordion-content">
+ <div class="form-grids">
+<label><input type="checkbox" name="donation_type" value="HIV 1&2"> HIV 1&2</label>
+<label><input type="checkbox" name="donation_type" value="Hepatitis-B"> Hepatitis-B</label>
+<label><input type="checkbox" name="donor_type" value="Hepatitis-B"> Hepatitis-C</label>
+<label><input type="checkbox" name="donation_type" value="Malaria">Malaria</label></div></div>
+
+<button type="submit">Save</button>
+<button type="submit">Cancel</button>
+</form>
+</div></div>
+</section>
+
+<script>
+function toggleAccordion(header) {
+
+    let content = header.nextElementSibling;
+
+    if(content.style.display === "block"){
+        content.style.display = "none";
+     header.innerHTML = "▶ " + header.getAttribute("data-title");
+    } else {
+        content.style.display = "block";
+        header.innerHTML = "▼ " + header.getAttribute("data-title");
+    }
+
+}
+</script>
+{% endblock %}

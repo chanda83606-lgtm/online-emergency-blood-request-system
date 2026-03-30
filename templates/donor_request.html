@@ -1,0 +1,26 @@
+{%extends'base.html'%}
+{%block content%}
+
+<h2>Available Donors</h2>
+
+{% for donor in donors %}
+<div style="border:1px solid black; padding:10px; margin:10px;">
+
+    <p><b>Name:</b> {{ donor.name }}</p>
+    <p><b>Blood:</b> {{ donor.blood_group }}</p>
+    <p><b>City:</b> {{ donor.city }}</p>
+
+    <form method="POST" action="/send_request/{{ donor.id }}">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <button type="submit">Send Request</button>
+    </form>
+
+</div>
+{% else %}
+<p>No donors found</p>
+{% endfor %}
+
+<br>
+<a href="/view_requests">View All Requests</a>
+
+{%endblock%}

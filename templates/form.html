@@ -1,0 +1,171 @@
+{%extends'base.html'%}
+{%block content%}
+<section class="request-section">
+    <h1>BLOOD REQUEST FORM</h1><br><br>
+    
+<div class="form-cotainers">
+
+    <form method="POST">
+         <u><h2>Patient Details</h2></u>
+<div class="form-grid">
+   
+        <div class="form-group">
+            <label>Patient Name:</label>
+            <input type="text" name="patient_name" required>
+        </div>
+
+
+         <div class="form-group">
+            <label>Patient Id:</label>
+            <input type="text" name="patient_id" required>
+        </div>
+
+
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" name="age">
+        </div>
+
+        <div class="form-group">
+            <label>Gender:</label>
+            <select name="gender">
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Blood Group:</label>
+            <select name="blood_group">
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Units Required:</label>
+            <input type="number" name="units">
+        </div>
+
+        <div class="form-group">
+            <label> Required date:</label>
+            <input type="number" name="date">
+        </div>
+</div><br>
+ <u><h2>Hospital Details</h2> </u><br>
+      
+      <div class="form-grid">
+               <div class="form-group">
+            <label>Hospital Name:</label>
+            <input type="text" name="hospital">
+        </div>
+
+        <div class="form-group">
+           <label>Patient Details</label  >
+            <input type="text" name="hospital">
+        </div>
+
+         <div class="form-group">
+            <label>City:</label>
+            <input type="text" name="city">
+        </div>
+
+
+        <div class="form-group">
+            <label>Treating Doctor name:</label>
+            <input type="text" name="doctor_name">
+        </div>
+
+        <div class="form-group">
+            <label>Doctor contact Number:</label>
+            <input type="text" name="contact_number">
+        </div>
+</div><br>
+       
+ <u><h2>Request Details</h2></u><br>
+  <div class="form-grid">
+        <div class="form-group">
+            <label>Requester Name:</label>
+            <input type="text" name="requester_name">
+        </div>
+
+
+        <div class="form-group">
+            <label>Relation with Patient:</label>
+            <input type="text" name="relation_with_patient">
+        </div>
+
+
+        <div class="form-group">
+            <label>Contact Number:</label>
+            <input type="text" name="contact_number">
+        </div>
+
+        <div class="form-group">
+            <label>E-Mail:</label>
+            <input type="text" name="email">
+        </div>
+
+        <div class="form-group">
+            <label>Full Address:</label>
+            <input type="text" name="full_address">
+        </div>
+</div><br>
+<u><h2>Medical information</h2></u><br>
+                <div class="form-grid">
+                 <div class="form-group">
+            <label>Reason for blood requirement:</label>
+            <input type="text" name="requirement">
+
+</div>
+         <div class="form-group">
+            <label>Component:</label>
+                <select name="component">
+                <option>Whole Blood</option>
+                <option>Packed Red Cells</option>
+                <option>Plasma</option>
+                <option>Platelets</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Urgency:</label>
+            <select name="urgency">
+                <option>Routine</option>
+                <option>Urgent</option>
+                <option>Emergency</option>
+            </select>
+        </div>
+</div><br>
+ <u><h2>Upload Documents</h2></u><br>
+  
+<div class="form-grid">
+        <div class="form-group">
+            <label>Upload Medical Reports:</label>
+            <input type="file" name="medical_reports">
+        </div>
+        <div class="form-group">
+            <label>Upload Prescription:</label>
+            <input type="file" name="prescription">
+        </div>
+</div><br>
+<div class="blood-section">
+       <u><h3>Declaration</h3></u><br>
+
+          <div class="form-group">
+            <input type="checkbox" name="declaration" required>
+            <label>I hereby declare that the information provided is true and accurate to the best of my knowledge.</label>
+        </div></div>
+
+        <button type="submit">Search</button>
+
+    </form>
+</div>
+</section>
+
+{%endblock%}

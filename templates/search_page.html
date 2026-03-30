@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="search-section">
+      <h2>Search Blood Availability</h2>
+
+
+
+    <div class="search-box">
+        <form  action="/search"method="POST">
+          <select name="state" required>
+            <option value="All">Select State</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Punjab</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunchal Pradesh</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Singpur</option>
+        
+        </select>
+
+            <select name="district" required>
+            <option value="">Select District</option>
+           
+        </select>
+
+
+            <select required>
+                <option>Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+<br><br><br>
+            <button type="submit" class="btn primary full">Search</button> 
+        </form>
+    </div>
+</section>
+{% endblock %}s

@@ -1,0 +1,75 @@
+{%extends'base.html'%}
+{%block content%}
+
+<h2>Blood Request Form</h2>
+
+<form id="requestForm">
+    <label for="blood_group">Select Blood Group:</label>
+    <select name="blood_group" id="blood_group" required>
+        <option value="">--Select--</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+    </select>
+
+    <label for="city">Enter City:</label>
+    <input type="text" name="city" id="city" placeholder="Enter city" required>
+    <label for="contact">Contact no:</label>
+    <input type="text" name="contact" id="contact" placeholder="Enter contact number" required>
+
+    <button type="submit">Search Donors</button>
+</form>
+
+<hr>
+
+<h3>Matching Donors:</h3>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>City</th>
+            <th>Contact</th>
+        </tr>
+    </thead>
+    <tbody id="donorTable">
+        <!-- AJAX results will appear here -->
+    </tbody>
+</table>
+
+<script>
+document.getElementById("requestForm").addEventListener("submit", function(e){
+    e.preventDefault();  // page reload roko
+
+    let formData = new FormData(this);
+
+    fetch("/get_donors", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        let table = "";
+        if(data.length > 0){
+            data.forEach(d => {
+                table += `<tr>
+                    <td>${d.name}</td>
+                    <td>${d.blood_group}</td>
+                    <td>${d.city}</td>
+                    <td>${d.contact}</td>
+                </tr>`;
+            });
+        } else {
+            table = `<tr><td colspan="4">No donors found for this blood group in your city.</td></tr>`;
+        }
+        document.getElementById("donorTable").innerHTML = table;
+    });
+});
+</script>
+                
+{%endblock%}

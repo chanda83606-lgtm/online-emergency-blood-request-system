@@ -1,0 +1,39 @@
+{%extends'base.html'%}
+{%block content %}
+
+<section class="search-section">
+
+<h2>Issue Blood</h2>
+
+<div class="search-box">
+    
+<form method="POST">
+
+<label>Blood Group:</label>
+<select name="blood_group" required>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select><br><br>
+
+<label>Units:</label>
+<input type="number" name="units" required><br><br>
+
+<label>Issued To:</label>
+<input type="text" name="issued_to" required><br><br>
+
+<label>Issue Type:</label>
+<select name="issue_type">
+<option>Hospital</option>
+<option>Person</option>
+</select><br><br>
+
+<button type="submit">Submit</button>
+
+</form></div></section>
+{%endblock%}

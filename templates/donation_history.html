@@ -1,0 +1,28 @@
+{% extends'base.html'%}
+{%block content%}
+
+<h2>Donation History</h2>
+
+<table border="1">
+
+<tr>
+<th>Donor Name</th>
+<th>Blood Group</th>
+<th>Units</th>
+<th>Date</th>
+</tr>
+
+{% for d in donations %}
+
+<tr>
+<td>{{ d.name }}</td>
+<td>{{ d.blood_group }}</td>
+<td>{{ d.units }}</td>
+<td>{{ d.date }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>National Blood Bank Management System</h1>
+        <p>Search Blood Availability Across All Blood Banks</p>
+ 
+ <section class="services">
+   <u><h2>Our Services</h2></u>
+ <div class="service">
+
+
+    <div class="footer-card">
+        <a href ="/blood_availability"class="services-card">
+            <div class="icon">🔍
+                <i class="fas fa-search"></i></div>
+            <h3>Blood Availability</h3>
+            <p>Check real-time blood stock availability.</p></a>
+        </div>
+        
+        
+        <div class="footer-card">
+        <a href ="/directory"class="services-card">
+            <div class="icon">🔍
+                <i class="fas fa-search"></i></div>
+            <h3>Blood Bank Directory</h3>
+            <p>Find nearby blood banks and their contact details.</p></a>      
+               </div>
+             
+             <div class="footer-card">
+        <a href ="/camps"class="services-card">
+            <div class="icon">🔍
+                <i class="fas fa-search"></i></div>
+            <h3>Donation Camps</h3>
+            <p>Find upcoming blood donation camps in your area.</p></a>
+         </div>
+         <div class="footer-card">
+             <a href="/donor_login"class="services-card">
+                <div class="icon">🔍
+                <i class="fas fa-search"></i></div>
+            <h3>Donor login</h3>
+            <p>Register as a voluntary blood donor.</p></a>
+        
+
+             </div><div class="footer-card">
+        <a href ="/registration"class="services-card">
+            <div class="icon">🔍
+                <i class="fas fa-search"></i></div>
+            <h3>Register as a voluntary blood donor</h3>
+            <p>The register voluntary blood camps .               
+            </p></a>
+        
+        </div>
+    </div>
+</div>
+</section> 
+
+
+<!-- <section class="auth-page">
+
+<div class="auth-container" id="auth-container">
+
+    <!-- Donor Request Form 
+    <div class="form-container sign-up-container">
+        
+        <form method="POST" action="{{ url_for('donor_request') }}">
+            <h1>Donor Request</h1>
+
+            <select name="blood_group" required>
+        <option value="">Select Blood Group</option>
+         <option value="">Select option</option>
+        <option>A+</option>
+        <option>B+</option>
+        <option>O+</option>
+        <option>AB+</option>
+        <option>A-</option>
+        <option>B-</option>
+        <option>O-</option>
+        <option>AB-</option>
+    </select>
+
+   <input type="text" name="phone" placeholder="Phone Number" required>
+
+     <input type="text" name="state" placeholder="State">
+
+     <input type="text" name="city" placeholder="City">
+
+     <input type="date" name="last_donation"><br><br>
+    <button type="submit">Register</button>
+        </form>
+    </div> 
+   
+
+
+
+    <!-- Blood Request Form 
+    <div class="form-container sign-in-container">
+        <form method="POST" action="{{ url_for('form') }}">
+            <h1>Blood Request</h1>
+
+            <select required>
+                <option>Select Blood Group</option>
+                 <option value="">Select option</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+
+
+
+      <select name="state" required>
+            <option value="All">Select State</option>
+             <option value="">Select option</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Punjab</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunchal Pradesh</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Singpur</option>
+        
+        </select>
+
+            <input type="text" name="city" placeholder="City">
+             <input type="text" name="phone" placeholder="Contact no.">
+
+             <input type="text" name="unit" placeholder="Unit">
+<br><br><br>       
+           <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- Overlay 
+    <div class="overlay-container">
+        <div class="overlay">
+
+            <div class="overlay-panel overlay-left">
+                <h2>Need Blood?</h2>
+                <p>Search available blood banks easily</p>
+                <button type="button" class="ghost" id="signIn">Blood Request</button>
+            </div>
+
+            <div class="overlay-panel overlay-right">
+                <h2>Become a Donor</h2>
+                <p>Help save someone's life by donating blood</p>
+                <button type="button" class="ghost" id="signUp">Donor Request</button>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</section> -->
+
+<script>
+
+const signUpButton = document.getElementById('signUp');
+const signInButton = document.getElementById('signIn');
+const container = document.getElementById('auth-container');
+
+signUpButton.addEventListener('click', () => {
+container.classList.add("right-panel-active");
+});
+
+signInButton.addEventListener('click', () => {
+container.classList.remove("right-panel-active");
+});
+
+</script>
+
+
+
+
+<!-- Statistics -->
+
+ <section class="stats">  
+    <h2>Nationwide Presence.Ensuring Accessibility Across India.<br></h2>
+<h3>Connected Network of Blood Center Serving Every State and District</h3>
+<div class="stats-select">
+ <select name="state" style="width: 30%;" required>
+            <option value="All">Select State</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Punjab</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunchal Pradesh</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Singpur</option>
+        
+        </select><br>
+      
+    <div class="stat-box">
+        <h3>{{ total_banks }}</h3>
+        <p>Total Blood Banks</p><br>
+        
+    </div>
+
+    <div class="stat-box">
+        <h3>{{ total_camps }}</h3>
+        <p>Upcoming Camps</p><br>
+        
+    </div>
+
+    <div class="stat-box">
+        <h3>{{ total_units }}</h3>
+        <p>Total Donor center</p><br>
+        
+    </div>
+
+    <div class="stat-box">
+        <h3>{{ total_donors }}</h3>
+        <p>Total Registered Donors</p><br>
+        
+
+    </div>
+      </div>
+</section> 
+
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{%extends'base.html'%}
+{%block content%}
+<h2>Blood Availability / Blood Directory</h2>
+
+{% if stock %}
+
+<table border="1">
+
+<tr>
+<th>Blood Center</th>
+<th>Category</th>
+<th>Blood Group</th>
+<th>Units</th>
+<th>State</th>
+<th>District</th>
+<th>Phone</th>
+</tr>
+
+{% for stock in stock %}
+
+<tr>
+<td>{{s.center_name}}</td>
+<td>{{s.category}}</td>
+<td>{{s.blood_group}}</td>
+<td>{{s.units}}</td>
+<td>{{s.state}}</td>
+<td>{{s.district}}</td>
+<td>{{s.phone}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<h3 style="color:red;">No Blood Available</h3>
+
+{% endif %}
+{%endblock%}

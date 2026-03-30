@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Blood Stock Summary</h2>
+<p>Total Donated: {{ donated }} Units</p>
+<p>Total Used: {{ used }} Units</p>
+<p>Available Balance: {{ balance }} Units</p>
+
+<h3>History</h3>
+
+<table border="1">
+<tr>
+<th>Blood Group</th>
+<th>Units</th>
+<th>Type</th>
+<th>Given To</th>
+<th>Person/Hospital</th>
+<th>Date</th>
+</tr>
+
+{% for h in history %}
+<tr>
+<td>{{ h.blood_group }}</td>
+<td>{{ h.quantity }}</td>
+<td>{{ h.type }}</td>
+<td>{{ h.donated_to }}</td>
+<td>{{ h.donate_type }}</td>
+<td>{{ h.date.strftime("%d-%m-%Y") }}</td>
+</tr>
+{% endfor %}
+</table>
+{%endblock%}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="gallery">
+   <h1>Our Gallery</h1><br><b>
+
+    <div class="gallery-container">
+        <img src="{{ url_for('static', filename='images/ground.jpg') }}"><br><br>
+        <img src="{{ url_for('static', filename='images/blood1.jpg') }}"><br><br>
+        <img src="{{ url_for('static', filename='images/donate.jpg') }}"><br><br>
+        <img src="{{ url_for('static', filename='images/back.jpg') }}"><br><br>
+        <img src="{{ url_for('static', filename='images/banner.jpg') }}"><br><br>
+        <img src="{{ url_for('static', filename='images/blood3.jpg') }}"><br><br>
+        <img src="{{ url_for('static', filename='images/blood2.jpg') }}"><br><br>
+         <img src="{{ url_for('static', filename='images/blood4.jpg') }}"><br><br>
+    </div>
+    </div>
+</div>
+
+{% endblock %}

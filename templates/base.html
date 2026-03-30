@@ -1,0 +1,129 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LifeCare Blood Bank</title>
+    
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  
+
+    <div class="navbar">
+        <div class="logo img">
+<img src="{{ url_for('static', filename='images/logo1.jpg') }}"></div>
+        <a href="/">Home</a>
+
+    <!-- Blood Request Dropdown -->
+    <div class="dropdown">
+       <a href="#">Looking for blood ▼</a>
+        <div class="dropdown-content">
+             <a href="{{ url_for('blood_availability') }}">Blood availability</a>
+                       <a href="{{ url_for('directory') }}">Blood directory</a> 
+            
+           
+        </div>
+    </div>
+
+    <!-- Registration Dropdown -->
+    <div class="dropdown">
+        <a href="#">Request ▼</a>
+        <div class="dropdown-content">
+            <a href="{{ url_for('donor_register') }}">Donor Request</a>
+              <a href="{{ url_for('blood_request') }}">Blood Request</a>
+            <a href="{{ url_for('form') }}">Blood Request</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <a href="#">Summary ▼</a>
+        <div class="dropdown-content">
+            <a href="{{ url_for('add_donation') }}">Donation</a>
+            <a href="{{ url_for('add_issue') }}">Issue</a>
+            <a href="{{ url_for('donation_history') }}">Donation History</a>
+            <a href="{{ url_for('issue_history') }}">Issued History</a>
+            <a href="{{ url_for('low_stock') }}">Low stock</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        </div>
+    </div>
+    <div class="dropdown">
+        <a href="#">About ▼</a>
+        <div class="dropdown-content">
+            <a href="{{ url_for('gallery') }}">View Gallery</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+    </div>
+
+
+    
+
+     <div class="dropdown">
+        <a href="#">Blood Center login ▼</a>
+        <div class="dropdown-content">
+            <a href="{{ url_for('blood_bank') }}">Add Blood Bank</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </div>
+        <a href="/logout" class="btn btn-danger">Logout</a>
+    </div>   
+   </div>    
+    {% block content %} {% endblock %}                
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Card 1 -->
+        <div class="footer-card">
+            <h3>About BloodBank</h3>
+            <p>
+                Blood Bank is an online blood request system that connects
+                donors, patients and hospitals quickly during emergencies.
+                Our mission is to make blood availability accessible 24/7.
+            </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="footer-card">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/login">Login</a></li>
+            </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="footer-card">
+            <h3>Our Services</h3>
+            <ul>
+                <li>Blood Availability Search</li>
+                <li>Blood Request</li>
+                <li>Donor Registration</li>
+                <li>Blood Donation Camps</li>
+                <li>Hospital Support</li>
+            </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="footer-card">
+            <h3>Contact Info</h3>
+            <p><strong>Address:</strong> Health Department, India</p>
+            <p><strong>Email:</strong> support@ebloodbank.in</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>24/7 Emergency Service</strong></p>
+        </div>
+        
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 BloodBank | All Rights Reserved
+    </div>
+</footer>
+<!-- ===== Footer Card Section End ===== -->
+
+</body>
+</html>

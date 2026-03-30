@@ -1,0 +1,255 @@
+{%extends "base.html" %}
+{%block content%}
+
+<div class="content-box">
+    <h2>Blood Availability Search</h2>
+
+    <!-- <div class="search-box"> -->
+
+    <form method="POST" action="{{ url_for('blood_availability') }}">
+
+        <div class="row">
+
+            <div class="col-md-2">
+
+                <label>Select Services</label>
+
+                <select class="form-control" name="services" required>
+
+                    <option value="Blood Availability">Blood Availability</option>
+                    <option value="Blood Bank">Blood Bank</option>
+                    <option value="Camps Schedule">Camps Schedule</option>
+                    <option value="Blood center Directory">Blood center Directory</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+
+                <label>Select State</label>
+                <select class="form-control" name="state" required>
+                    <option value="">Select option</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Punjab</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunchal Pradesh</option>
+                    <option>Delhi</option>
+                    <option>Mumbai</option>
+                    <option>Singpur</option>
+
+                </select>
+            </div>
+            <div class="col-mid-2">
+                <label>Search City</label>
+                <div class="form-control" name="city" required>
+
+                    <input type="text" name="city" placeholder="City" required>
+                </div>
+            </div>
+
+            <div class="col-mid-2">
+                <label>Select Blood center </label>
+
+                <select class="form-control" name="Select Blood center" required>
+                    <option value="">Select option</option>
+                    <option value="">Type hospital name </option>
+                    <option value="">City hospital </option>
+                    <option value="">Mohen hospital </option>
+                    <option value="">Nagpal hospital </option>
+
+                </select>
+            </div>
+
+
+            <div class="col-mid-2">
+                <label>Select Blood Group</label>
+                <select class="form-control" name="blood_group" required>
+                    <option value="">Select option</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                </select>
+            </div>
+            <div class="col-mid-2">
+                <label>Select Blood component</label>
+                <select class="form-control" name="district" required>
+                    <option value="">Select option</option>
+                    <option value="Cryo Poor Plasma">Cryo Poor Plasma</option>
+                    <option value="Cryoprecipitate">Cryoprecipitate</option>
+                    <option value="Fresh Frozn Plasma">Fresh Frozn Plasma</option>
+                    <option value="Irradiated RBC">Irradiated RBC</option>
+                    <option value="Leukoreduced Rbc">Leukoreduced Rbc</option>
+                    <option value="packed Red Blood Cells">packed Red Blood Cells</option>
+                    <option value="Plasma">Plasma</option>
+                    <option value="Platelet Concentrate">Platelet Concentrate</option>
+                </select>
+            </div>
+            <div class="col-mid-2">
+
+                <input type="date" class="form-control" name="date">
+            </div>
+        </div><br><br>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+
+
+<h3>Selected fileds</h3>
+
+<table border="1">
+<tr>
+<th>S.No.</th>
+<th>Blood center</th>
+<th>Category</th>
+<th>Availability</th>
+<th>Last update</th>
+<th>Type</th>
+</tr>
+
+{% for item in stock_data %}
+<tr>
+<td>1</td>
+<td>Lifecare Blood Bank</td>
+<td>A+</td>
+<td>available</td>
+</tr>
+{% endfor %}
+</table> 
+        
+    <table border="1">
+
+        <tr>
+            <th>S.No.</th>
+            <th>Blood Center</th>
+            <th>Category</th>
+            <th>Availability</th>
+            <th>Last Updated</th>
+            <th>Type</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in stock %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ item.blood_center }}</td>
+            <td>Private</td>
+            <td>{{ item.units }}</td>
+            <td>{{ item.last_update }}</td>
+            <td>Blood Bank</td>
+        </tr>
+        {% endfor %}
+    </table> 
+
+     <td>
+<button onclick="toggleStock('row{{ loop.index }}', this)">
+View Stock Availability
+</button>
+</td>
+
+</tr>
+
+<tr id="row{{ loop.index }}" style="display:none;">
+<td colspan="7"> 
+
+     <table border="1">
+        <tr>
+            <th>Component</th>
+            <th>A+</th>
+            <th>B+</th>
+            <th>O+</th>
+            <th>AB+</th>
+        </tr>
+        {% for item in stock %}
+        <tr>
+            <td>1</td>
+            <td>Packed Red Cells</td>
+            <td>{{ item.a_pos }}</td>
+            <td>{{ item.b_pos }}</td>
+            <td>{{ item.o_pos }}</td>
+            <td>{{ item.ab_pos }}</td>
+        </tr>
+
+        <tr>
+            <td>Platelets</td>
+            <td>2</td>
+            <td>{{ item.plt_a }}</td>
+            <td>{{ item.plt_b }}</td>
+            <td>{{ item.plt_o }}</td>
+            <td>{{ item.plt_ab }}</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Plasma</td>
+            <td>{{ item.plasma_a }}</td>
+            <td>{{ item.plasma_b }}</td>
+            <td>{{ item.plasma_o }}</td>
+            <td>{{ item.plasma_ab }}</td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+  
+
+{% if request.method == "POST" %}
+<p style="color:red;">No data found</p>
+{% endif %}
+
+ <script>
+document.getElementById("searchForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch("/search_blood", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        let html = "";
+
+        if (data.length > 0) {
+            html += `<table class="table table-bordered">
+                        <tr>
+                          <th>Blood Bank</th>
+                          <th>District</th>
+                          <th>Group</th>
+                          <th>Units</th>
+                          <th>Contact</th>
+                        </tr>`;
+
+            data.forEach(row => {
+                html += `<tr>
+                           <td>${row.center}</td>
+                           <td>${row.district}</td>
+                           <td>${row.group}</td>
+                           <td>${row.units}</td>
+                           <td>${row.phone}</td>
+                         </tr>`;
+            });
+
+            html += `</table>`;
+        } else {
+            html = `<p class="text-danger">No Blood Available</p>
+                    <a href="/donor_directory" class="btn btn-primary">Find Donor</a>`;
+        }
+
+        document.getElementById("resultTable").innerHTML = html;
+    });
+});
+</script> 
+   
+    
+</div>
+
+{% endblock %}

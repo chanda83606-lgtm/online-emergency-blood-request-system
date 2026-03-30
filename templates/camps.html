@@ -1,0 +1,87 @@
+{%extends"base.html"%}
+{%block content%}
+
+<div class="content-box">
+<h2>Camps Schedule </h2>
+
+<!-- <div class="search-box"> -->
+
+<form method="POST" action="{{ url_for('camps') }}">
+
+   <div class="row">
+
+     <div class="col-md-2">
+   
+        <label>Select Services</label>
+
+         <select class="form-control" name="services" required>
+              <option value="">Select option</option>
+             <option value="Camps Schedule">Camps Schedule</option>
+             <option value="Blood Availability">Blood Availability</option>
+            <option value="Blood center Directory">Blood center Directory</option></select></div>
+
+     <div class="col-md-2">
+   
+        <label>Select State</label>
+         <select class="form-control" name="state" required>
+             <option value="">Select option</option>
+            <option>Assam</option>
+           <option>Bihar</option>
+            <option>Punjab</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunchal Pradesh</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Singpur</option>
+        
+        </select></div>
+ <div class="col-mid-2">
+    <label>Search City</label>
+     <div class="form-control" name="Select " required>
+           
+    <input type="text" name="city" placeholder="City" required></div></div> 
+
+   
+
+<div class="col-mid-2">
+    <label>Start Date</label>
+     <input type="date" class="form-control" name="Start Date"></div>
+     <div class="col-mid-2">
+        <label>To Date</label>
+    <input type="date" class="form-control" name="To Date">
+</div></div><br><br>
+
+      <button type="submit">Search</button>
+
+</form></div>
+
+
+<h3>Selected fileds</h3>
+
+<table border="1">
+<tr>
+<th>S.No.</th>
+<th>Date</th>
+<th>Camps Detail</th>
+<th>State/Dirstrict</th>
+<th>Contact</th>
+<th>Conducted By</th>
+<th>Organised By</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+
+{% for item in stock_data %}
+<tr>
+<td>1</td>
+<td>Lifecare Blood Bank</td>
+<td>A+</td>
+<td>available</td>
+</tr>
+{% endfor %}
+</table>
+
+
+ </div> 
+
+{% endblock %}

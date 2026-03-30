@@ -1,0 +1,44 @@
+{%extends'base.html'%}
+{%block content%}
+
+<h2>Blood Issue History</h2>
+
+<table border="1">
+
+<tr>
+<th>Patient</th>
+<th>Blood Group</th>
+<th>Units</th>
+<th>Date</th>
+</tr>
+
+{% for i in issues %}
+
+<tr>
+<td>{{ i.issued_to }}</td>
+<td>{{ i.blood_group }}</td>
+<td>{{ i.units }}</td>
+<td>{{ i.date }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+<script>
+function toggleStock(id, btn) {
+    let row = document.getElementById(id);
+
+    if (row.style.display === "none") {
+        row.style.display = "table-row";
+        btn.innerText = "Hide Stock Availability";
+        btn.classList.remove("btn-success");
+        btn.classList.add("btn-danger");
+    } else {
+        row.style.display = "none";
+        btn.innerText = "View Stock Availability";
+        btn.classList.remove("btn-danger");
+        btn.classList.add("btn-success");
+    }
+}
+</script>
+{% endblock %}

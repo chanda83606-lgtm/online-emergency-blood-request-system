@@ -1,0 +1,24 @@
+{%extends'base.html'%}
+{%block content%}
+
+<h2>Low Blood Stock</h2>
+
+<table border="1">
+
+<tr>
+<th>Blood Group</th>
+<th>Units</th>
+</tr>
+
+{% for s in stock %}
+
+<tr>
+<td>{{ s.blood_group }}</td>
+<td>{{ s.units }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

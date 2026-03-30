@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+
+<h2>Available Donors</h2>
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Blood Group</th>
+<th>Phone</th>
+<th>State</th>
+<th>District</th>
+</tr>
+
+{% for d in donors %}
+
+<tr>
+<td>{{ d.name }}</td>
+<td>{{ d.blood_group }}</td>
+<td>{{ d.phone }}</td>
+<td>{{ d.state }}</td>
+<td>{{ d.district }}</td>
+</tr>
+
+{% endfor %}
+
+</table>{%endblock%}

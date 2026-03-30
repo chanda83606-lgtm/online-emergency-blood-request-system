@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blood Bank System</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Arial;
+}
+
+/* body{
+background:#f6f6f6;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+} */
+ body{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+    height:100vh;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}body::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: url("{{ url_for('static', filename='images/bg.jpg') }}") no-repeat center/cover;
+
+    filter: blur(10px);
+    transform: scale(1.1);
+    z-index: -2;
+}
+
+/* body::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    text-align: center;
+    z-index: -1;
+} */
+
+
+.container{
+background:#fff;
+width:768px;
+max-width:100%;
+min-height:480px;
+position:relative;
+overflow:hidden;
+box-shadow:0 14px 28px rgba(0,0,0,0.25);
+}
+
+/* FORM AREA */
+
+.form-container{
+position:absolute;
+top:0;
+height:100%;
+width:50%;
+transition:0.6s;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+form{
+background:white;
+display:flex;
+flex-direction:column;
+padding:40px;
+width:100%;
+}
+
+h2{
+margin-bottom:20px;
+text-align:center;
+}
+
+input{
+background:#eee;
+border:none;
+padding:12px;
+margin:8px 0;
+width:100%;
+}
+
+button{
+background:#8b0000;
+color:white;
+border:none;
+padding:12px;
+margin-top:10px;
+cursor:pointer;
+}
+
+/* REGISTER */
+
+.sign-up-container{
+left:0;
+z-index:2;
+}
+
+/* LOGIN */
+
+.sign-in-container{
+left:0;
+opacity:0;
+z-index:1;
+}
+
+/* ACTIVE STATE */
+
+.container.right-panel-active .sign-in-container{
+transform:translateX(100%);
+opacity:1;
+z-index:5;
+}
+
+.container.right-panel-active .sign-up-container{
+transform:translateX(100%);
+opacity:0;
+}
+
+/* OVERLAY */
+
+.overlay-container{
+position:absolute;
+top:0;
+left:50%;
+width:50%;
+height:100%;
+overflow:hidden;
+transition:transform 0.6s ease-in-out;
+z-index:100;
+}
+
+.overlay{
+background:#8b0000;
+color:white;
+position:relative;
+left:-100%;
+height:100%;
+width:200%;
+transition:transform 0.6s ease-in-out;
+}
+
+/* OVERLAY PANELS */
+
+.overlay-panel{
+position:absolute;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+text-align:center;
+top:0;
+height:100%;
+width:50%;
+}
+
+.overlay-left{
+transform:translateX(-20%);
+}
+
+.overlay-right{
+right:0;
+}
+
+.overlay button{
+background:white;
+color:#8b0000;
+margin-top:20px;
+}
+
+/* ANIMATION */
+
+.container.right-panel-active .overlay-container{
+transform:translateX(-100%);
+}
+
+.container.right-panel-active .overlay{
+transform:translateX(50%);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+
+
+ <div class="form-container sign-up-container">
+
+<form method="POST" action="/register" autocomplete="off">
+
+<h2>Create Account</h2>
+
+<input type="text" name="name" placeholder="Name" required>
+
+<input type="email" name="email" placeholder="Email" required autocomplete="new-email">
+
+<input type="password" name="password" placeholder="Password" required autocomplete="new-password">
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+
+
+<div class="form-container sign-in-container">
+
+<form method="POST" action="/login" autocomplete="off">
+
+<h2>Login</h2>
+
+<input type="email" name="email" placeholder="Email" required autocomplete="new-email">
+
+<input type="password" name="password" placeholder="Password" required autocomplete="new-password">
+
+<button type="submit">Login</button>
+
+</form>
+
+</div> 
+
+<!-- OVERLAY -->
+
+<div class="overlay-container">
+
+<div class="overlay">
+
+<div class="overlay-panel overlay-left">
+
+<h2>Welcome Back</h2>
+<p>Already registered? Login here</p>
+
+<button id="loginBtn">Login</button>
+
+</div>
+
+<div class="overlay-panel overlay-right">
+
+<h2>Blood Bank System</h2>
+<p>Register first then login</p>
+
+<button id="registerBtn">Register</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+const container = document.querySelector(".container");
+
+const registerBtn = document.getElementById("registerBtn");
+const loginBtn = document.getElementById("loginBtn"); 
+
+ // Button clicks
+registerBtn.addEventListener("click", () => {
+    container.classList.add("right-panel-active");
+});
+
+loginBtn.addEventListener("click", () => {
+    container.classList.remove("right-panel-active");
+});
+
+// URL logic (Flask)
+const params = new URLSearchParams(window.location.search);
+const show = params.get("show");
+
+if (show === "login") {
+    container.classList.add("right-panel-active");
+} else if (show === "register") {
+    container.classList.remove("right-panel-active");
+}
+
+</script>
+
+</body>
+</html> 
+

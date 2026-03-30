@@ -1,0 +1,73 @@
+{%extends"base.html"%}
+{% block content %}
+
+
+<div class="content-box">
+    <h2>Nearest Blood Center (BB) / Blood Storage Unit (BSU)</h2>
+
+    <form method="POST">
+        <div class="row">
+
+     <div class="col-md-2">
+         <label>Select Services</label>
+         <select class="form-control" name="services" required>
+             <option value="">Select option</option>
+            <option value="">Select Services</option>
+            <option value="Blood Bank">Blood Bank</option>
+            <option value="Blood Availability">Blood Availability</option>
+            <option value="Camps Schedule">Camps Schedule</option>
+            <option value="Blood center Directory">Blood center Directory</option>
+        </select></div>
+ <div class="col-md-2">
+     <label>Select State</label>
+       <select class="form-control" name="state" required>
+            <option value="">Select option</option>
+            <option>Assam</option>
+            <option>Bihar</option>
+            <option>Punjab</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunchal Pradesh</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Singpur</option>
+        
+        </select></div>
+<div class="col-md-2">
+    <label>Select District</label>
+         <select class="form-control" name="District" required>
+            <option value="">Select District</option>
+             <option value="">Patna</option>
+                 <option value="">Chandigarh </option>     
+           
+        </select></div></div><br><br><br>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <h3>Search Result</h3>
+
+<table border="1">
+<tr>
+<th>S.No.</th>
+<th>Blood center</th>
+<th>Category</th>
+<th>Availability</th>
+<th>Distance</th>
+<th>Phone</th>
+<th>Action</th>
+</tr>
+
+{% for item in stock_data %}
+<tr>
+<td>1</td>
+<td>Lifecare Blood Bank</td>
+<td>A+</td>
+<td>available</td>
+</tr>
+
+        <div class="no-data">No data found</div>
+    {% endfor %}
+</table>
+</div>
+
+{% endblock %}

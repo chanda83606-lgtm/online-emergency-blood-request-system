@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="search-section">
+    <h2>Add Blood Donation</h2>
+<div class="search-box">
+<form method="POST">
+
+<label>Donor Name:</label>
+<input type="text" name="donor_name" required><br><br>
+
+<label>Blood Group:</label>
+<select name="blood_group" required>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select><br><br>
+
+<label>Units:</label>
+<input type="number" name="units" required><br><br>
+
+<label>Select State</label>
+         <select class="form-control" name="state" required>
+            <option>Assam</option>
+           <option>Bihar</option>
+            <option>Punjab</option>
+            <option>Andhra Pradesh</option>
+            <option>Arunchal Pradesh</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Singpur</option>
+        
+        </select>
+
+        <label>City</label>
+<input type="city" name="city">
+<label>Donation Type:</label>
+<select name="donation_type">
+<option>Camp</option>
+<option>Individual</option>
+</select><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+</div></section>
+{%endblock%}

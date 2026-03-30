@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Blood Stock Details</h2>
+
+<table border="1" width="100%">
+    <tr>
+        <th>Blood Group</th>
+        <th>Total Units</th>
+        <th>Used Units</th>
+        <th>Available Units</th>
+        <th>Last Updated</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row.blood_group }}</td>
+        <td>{{ row.total_units }}</td>
+        <td>{{ row.used_units }}</td>
+        <td>{{ row.available }}</td>
+        <td>{{ row.last_updated }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

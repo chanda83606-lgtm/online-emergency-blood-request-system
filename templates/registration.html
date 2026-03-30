@@ -1,0 +1,62 @@
+{%extends'base.html'%}
+{%block content%}
+<section class="request-section">
+    <h1>Register Camp</h1><br><br>
+<div class="form-containers">
+<form method="POST">
+<div class="form-grids">
+<h3>Organization Name :</h3>
+ <div class="form-group">
+<input type="text" name="org_name"><br><br></div>
+
+<h3>Organization Type:</h3>
+<div class="form-group">
+<input type="text" name="org_type"><br><br></div>
+
+<h2>Organizer Mobile No :</h2>
+<div class="form-group">
+<input type="text" name="organizer_mobile"><br><br></div>
+
+<h2>Organizer Email :</h2>
+<div class="form-group">
+<input type="email" name="organizer_email"><br><br></div>
+
+<h2>Co-organizer Mobile :</h2>
+<div class="form-group">
+<input type="text" name="co_mobile"><br><br></div>
+
+<h2>Co-organizer Name :</h2>
+<div class="form-group">
+<input type="text" name="co_name"><br><br></div>
+
+<h2>Blood Bank :</h2>
+<div class="form-group">
+<input type="text" name="blood_bank"><br><br></div>
+
+<h2>Camp Name :</h2>
+<div class="form-group">
+<input type="text" name="camp_name"><br><br></div>
+
+<h2>Camp Address :</h2>
+<div class="form-group">
+<input type="text" name="camp_address"><br><br></div>
+
+<h2>State :</h2>
+<div class="form-group">
+<input type="text" name="state"><br><br></div>
+
+<h2>District :</h2>
+<div class="form-group">
+<input type="text" name="district"><br><br></div>
+
+<h2>City :</h2>
+<div class="form-group">
+<input type="text" name="city"><br><br></div>
+</div>
+<h2>Remarks :</h2>
+<textarea name="remarks"></textarea><br><br>
+
+<button type="submit">Register Camp</button>
+
+</form></div></section>
+{%endblock%}

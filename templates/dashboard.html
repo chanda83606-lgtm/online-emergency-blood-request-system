@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="search-section">
+<h2>Blood Bank Dashboard</h2>
+<div class="search-box">
+<h3>Total Summary</h3>
+<p>Total Donated: {{ total_donated }}</p>
+<p>Total Issued: {{ total_issued }}</p>
+<p>Total Available: {{ total_available }}</p></div></section>
+
+<h3>Blood Group Wise Stock</h3>
+
+<table border="1">
+<tr>
+<th>Blood</th>
+<th>Donated</th>
+<th>Issued</th>
+<th>Available</th>
+<th>State</th>
+<th>city</th></tr>
+
+{% for item in stock_data %}
+<tr>
+<td>{{ item.blood_group }}</td>
+<td>{{ item.donated }}</td>
+<td>{{ item.issued }}</td>
+<td>{{ item.available }}</td>
+<td>{{ item.state }}</td>
+<td>{{ item.city }}</td>
+</tr>
+ {% else %}
+    <tr>
+        <td colspan="6">No stock data available.</td>
+    </tr>
+{% endfor %}
+</table>
+
+<h3>Recent Donations</h3>
+<table border="1">
+<tr>
+<th>Name</th>
+<th>Blood</th>
+<th>Units</th>
+<th>Date</th>
+</tr>
+{% for d in recent_donations %}
+<tr>
+<td>{{ d.donor_name }}</td>
+<td>{{ d.blood_group }}</td>
+<td>{{ d.units }}</td>
+<td>{{ d.date.strftime("%d-%m-%Y") }}</td>
+</tr>
+  {% else %}
+    <tr>
+        <td colspan="4">No recent donations.</td>
+    </tr>
+{% endfor %}
+</table>
+
+<h3>Recent Issues</h3>
+<table border="1">
+<tr>
+<th>Blood</th>
+<th>Units</th>
+<th>Given To</th>
+<th>Date</th>
+</tr>
+{% for i in recent_issues %}
+<tr>
+<td>{{ i.blood_group }}</td>
+<td>{{ i.units }}</td>
+<td>{{ i.issued_to }}</td>
+<td>{{ i.date.strftime("%d-%m-%Y") }}</td>
+</tr>
+{% else %}
+    <tr>
+        <td colspan="4">No recent issues.</td>
+    </tr>
+{% endfor %}
+</table>
+<h3>Contact Messages</h3>
+
+<table border="1">
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Message</th>
+<th>Action</th>
+</tr>
+
+{% for m in messages %}
+<tr>
+<td>{{m.name}}</td>
+<td>{{m.email}}</td>
+<td>{{m.message}}</td>
+<td>
+<a href="/delete_message/{{ m.id }}" onclick="return confirm('Delete this message?')">Delete</a>
+</td>
+</tr>
+ {% else %}
+    <tr>
+        <td colspan="4">No messages found.</td>
+    </tr>
+{% endfor %}
+</table>
+{% endblock %}
